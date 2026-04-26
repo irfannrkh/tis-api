@@ -6,6 +6,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\PublicPostController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -51,3 +52,5 @@ Route::prefix('comments')->group(function () {
 Route::prefix('tags')->group(function () {
     Route::post('/', [TagController::class, 'createTag']);});
 
+
+Route::get('/public-posts', [PublicPostController::class, 'getAllPosts']);
